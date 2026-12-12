@@ -1,0 +1,13 @@
+{
+  "name": "arlan-chess-quest",
+  "version": "1.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/speech.test.mjs && node tests/voice-coverage.mjs && node tests/notation.test.mjs",
+    "generate:voice": "node scripts/generate-voice.mjs"
+  },
+  "devDependencies": {
+    "kokoro-js": "1.2.1"
+  }
+}
