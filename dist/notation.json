@@ -1,0 +1,287 @@
+[
+  {
+    "id": 17,
+    "chapter": 4,
+    "title": "Squares and pawn moves",
+    "goal": "notation",
+    "source": "Original English notation mini-lesson for Arlan.",
+    "why": "You learned how to read this kind of chess move. Great thinking!",
+    "rule": "Read the file letter first, then the rank number. Pawns have no piece letter in their move name.",
+    "steps": [
+      {
+        "before": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "after": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+        "move": "e2e4",
+        "answer": "e4",
+        "choices": [
+          "e4",
+          "Pe4",
+          "4e"
+        ],
+        "text": "The pawn moved from e2 to e4. The file is e and the rank is four. A pawn needs no piece letter, so we write e4."
+      },
+      {
+        "before": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "after": "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1",
+        "move": "d2d4",
+        "answer": "d4",
+        "choices": [
+          "Pd4",
+          "d4",
+          "4d"
+        ],
+        "text": "The pawn moved from d2 to d4. Write the file letter d, then the rank number four. Pawns have no piece letter."
+      },
+      {
+        "before": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "after": "rnbqkbnr/pppppppp/8/8/2P5/8/PP1PPPPP/RNBQKBNR b KQkq - 0 1",
+        "move": "c2c4",
+        "answer": "c4",
+        "choices": [
+          "4c",
+          "Pc4",
+          "c4"
+        ],
+        "text": "The pawn moved from c2 to c4. Which move name is correct?"
+      }
+    ],
+    "states": [
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+        "legal": []
+      }
+    ],
+    "hints": [
+      "Read the file letter first, then the rank number. Pawns have no piece letter in their move name.",
+      "Read the file letter first, then the rank number. Pawns have no piece letter in their move name."
+    ]
+  },
+  {
+    "id": 18,
+    "chapter": 4,
+    "title": "The knight is N",
+    "goal": "notation",
+    "source": "Original English notation mini-lesson for Arlan.",
+    "why": "You learned how to read this kind of chess move. Great thinking!",
+    "rule": "Use a capital piece letter, then the destination square. N means knight. K is already used for king.",
+    "steps": [
+      {
+        "before": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "after": "rnbqkbnr/pppppppp/8/8/8/5N2/PPPPPPPP/RNBQKB1R b KQkq - 1 1",
+        "move": "g1f3",
+        "answer": "Nf3",
+        "choices": [
+          "Kf3",
+          "Nf3",
+          "f3"
+        ],
+        "text": "The knight moved from g1 to f3. Knight is capital N, followed by f3. We write Nf3."
+      },
+      {
+        "before": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "after": "rnbqkbnr/pppppppp/8/8/8/2N5/PPPPPPPP/R1BQKBNR b KQkq - 1 1",
+        "move": "b1c3",
+        "answer": "Nc3",
+        "choices": [
+          "Nc3",
+          "Kc3",
+          "c3"
+        ],
+        "text": "The knight moved from b1 to c3. Use capital N for knight, then the destination c3."
+      },
+      {
+        "before": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR b KQkq - 0 1",
+        "after": "rnbqkb1r/pppppppp/5n2/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 1 2",
+        "move": "g8f6",
+        "answer": "Nf6",
+        "choices": [
+          "f6",
+          "Kf6",
+          "Nf6"
+        ],
+        "text": "The black knight moved from g8 to f6. Which move name is correct?"
+      }
+    ],
+    "states": [
+      {
+        "fen": "rnbqkbnr/pppppppp/8/8/8/5N2/PPPPPPPP/RNBQKB1R b KQkq - 1 1",
+        "legal": []
+      }
+    ],
+    "hints": [
+      "Use a capital piece letter, then the destination square. N means knight. K is already used for king.",
+      "Use a capital piece letter, then the destination square. N means knight. K is already used for king."
+    ]
+  },
+  {
+    "id": 19,
+    "chapter": 4,
+    "title": "Write a capture",
+    "goal": "notation",
+    "source": "Original English notation mini-lesson for Arlan.",
+    "why": "You learned how to read this kind of chess move. Great thinking!",
+    "rule": "The letter x means captures. Write the piece letter, x, then the destination square.",
+    "steps": [
+      {
+        "before": "6k1/8/8/3q4/8/2N5/8/6K1 w - - 0 1",
+        "after": "6k1/8/8/3N4/8/8/8/6K1 b - - 0 1",
+        "move": "c3d5",
+        "answer": "Nxd5",
+        "choices": [
+          "Nd5",
+          "Nxd5",
+          "xd5"
+        ],
+        "text": "The knight captured the queen on d5. Write N for knight, x for captures, then d5."
+      },
+      {
+        "before": "6k1/8/8/4q3/2N5/8/8/6K1 w - - 0 1",
+        "after": "6k1/8/8/4N3/8/8/8/6K1 b - - 0 1",
+        "move": "c4e5",
+        "answer": "Nxe5",
+        "choices": [
+          "Nxe5",
+          "Ne5",
+          "Qxe5"
+        ],
+        "text": "The knight captured the queen on e5. Use N, then x for captures, then e5."
+      },
+      {
+        "before": "6k1/8/8/8/3q4/5N2/8/6K1 w - - 0 1",
+        "after": "6k1/8/8/8/3N4/8/8/6K1 b - - 0 1",
+        "move": "f3d4",
+        "answer": "Nxd4",
+        "choices": [
+          "Nd4",
+          "Qxd4",
+          "Nxd4"
+        ],
+        "text": "The knight captured the queen on d4. Which move name shows the capture?"
+      }
+    ],
+    "states": [
+      {
+        "fen": "6k1/8/8/3N4/8/8/8/6K1 b - - 0 1",
+        "legal": []
+      }
+    ],
+    "hints": [
+      "The letter x means captures. Write the piece letter, x, then the destination square.",
+      "The letter x means captures. Write the piece letter, x, then the destination square."
+    ]
+  },
+  {
+    "id": 20,
+    "chapter": 4,
+    "title": "Add a check sign",
+    "goal": "notation",
+    "source": "Original English notation mini-lesson for Arlan.",
+    "why": "You learned how to read this kind of chess move. Great thinking!",
+    "rule": "R means rook. A plus sign at the end means check: the enemy king is attacked, but may have a way out.",
+    "steps": [
+      {
+        "before": "6k1/8/8/8/8/8/8/R5K1 w - - 0 1",
+        "after": "R5k1/8/8/8/8/8/8/6K1 b - - 1 1",
+        "move": "a1a8",
+        "answer": "Ra8+",
+        "choices": [
+          "Ra8",
+          "Ra8+",
+          "Ra8#"
+        ],
+        "text": "The rook moved from a1 to a8 and gave check. Write R, then a8, then a plus sign."
+      },
+      {
+        "before": "6k1/8/8/8/8/8/8/1R4K1 w - - 0 1",
+        "after": "1R4k1/8/8/8/8/8/8/6K1 b - - 1 1",
+        "move": "b1b8",
+        "answer": "Rb8+",
+        "choices": [
+          "Rb8+",
+          "Rb8#",
+          "Rb8"
+        ],
+        "text": "The rook moved from b1 to b8 and gave check. Add a plus sign after Rb8."
+      },
+      {
+        "before": "6k1/8/8/8/8/8/8/2R3K1 w - - 0 1",
+        "after": "2R3k1/8/8/8/8/8/8/6K1 b - - 1 1",
+        "move": "c1c8",
+        "answer": "Rc8+",
+        "choices": [
+          "Rc8#",
+          "Rc8",
+          "Rc8+"
+        ],
+        "text": "The rook moved from c1 to c8. The black king is in check, but can escape. Which move name is correct?"
+      }
+    ],
+    "states": [
+      {
+        "fen": "R5k1/8/8/8/8/8/8/6K1 b - - 1 1",
+        "legal": []
+      }
+    ],
+    "hints": [
+      "R means rook. A plus sign at the end means check: the enemy king is attacked, but may have a way out.",
+      "R means rook. A plus sign at the end means check: the enemy king is attacked, but may have a way out."
+    ]
+  },
+  {
+    "id": 21,
+    "chapter": 4,
+    "title": "Write checkmate",
+    "goal": "notation",
+    "source": "Original English notation mini-lesson for Arlan.",
+    "why": "You learned how to read this kind of chess move. Great thinking!",
+    "rule": "The hash sign means checkmate. The king is attacked and has no legal escape. Use the hash sign instead of a plus.",
+    "steps": [
+      {
+        "before": "7k/6pp/8/8/8/8/8/4R1K1 w - - 0 1",
+        "after": "4R2k/6pp/8/8/8/8/8/6K1 b - - 1 1",
+        "move": "e1e8",
+        "answer": "Re8#",
+        "choices": [
+          "Re8+",
+          "Re8#",
+          "Re8"
+        ],
+        "text": "The rook moved from e1 to e8 with checkmate. Write R, then e8, then the hash sign."
+      },
+      {
+        "before": "7k/6pp/8/8/8/8/8/5RK1 w - - 0 1",
+        "after": "5R1k/6pp/8/8/8/8/8/6K1 b - - 1 1",
+        "move": "f1f8",
+        "answer": "Rf8#",
+        "choices": [
+          "Rf8#",
+          "Rf8",
+          "Rf8+"
+        ],
+        "text": "The rook moved from f1 to f8 with checkmate. Use the hash sign after Rf8."
+      },
+      {
+        "before": "7k/6pp/8/8/8/8/8/R5K1 w - - 0 1",
+        "after": "R6k/6pp/8/8/8/8/8/6K1 b - - 1 1",
+        "move": "a1a8",
+        "answer": "Ra8#",
+        "choices": [
+          "Ra8",
+          "Ra8+",
+          "Ra8#"
+        ],
+        "text": "The rook moved from a1 to a8. The black king has no escape from check. Which move name means checkmate?"
+      }
+    ],
+    "states": [
+      {
+        "fen": "4R2k/6pp/8/8/8/8/8/6K1 b - - 1 1",
+        "legal": []
+      }
+    ],
+    "hints": [
+      "The hash sign means checkmate. The king is attacked and has no legal escape. Use the hash sign instead of a plus.",
+      "The hash sign means checkmate. The king is attacked and has no legal escape. Use the hash sign instead of a plus."
+    ]
+  }
+]
