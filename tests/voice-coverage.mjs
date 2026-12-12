@@ -1,0 +1,13 @@
+import vm from 'node:vm';
+import fs from 'node:fs/promises';
+import assert from 'node:assert/strict';
+const root=new URL('../dist/',import.meta.url);
+const data=JSON.parse(await fs.readFile(new URL('puzzles.json',root)));
+const manifest=JSON.parse(await fs.readFile(new URL('audio/manifest.json',root)));
+const elements=new Map(),spoken=[];
+const el=()=>({dataset:{},textContent:'',className:'',hidden:false,value:'',checked:false,disabled:false,setAttribute(){},replaceChildren(){},append(){},showModal(){},close(){},addEventListener(){}});
+const context={console,Option:class{},setTimeout:f=>f(),window:{},document:{getElementById(id){if(!elements.has(id))elements.set(id,el());return elements.get(id);},querySelector:()=>el(),createElement:el,querySelectorAll:()=>[]},localStorage:{getItem:()=>null,setItem(){}},fetch:async url=>({ok:true,json:async()=>url==='notation.json'?[]:data}),SpeechCoach:class{stop(){}speak(t){spoken.push(t);}}};
+vm.createContext(context);
+let code=await fs.readFile(new URL('app.js',root),'utf8');code=code.replace(/^import .*\n/,'');
+await vm.runInContext('(async()=>{'+code+'\n setVoice(true,false);for(let n=0;n<data.length;n++){start(n); for(let h=0;h<3;h++)$("hint").onclick();click("a8");for(const s of current().states.filter((_,i)=>i%2===0)){const wrong=state().legal.find(m=>m.uci!==state().answer&&!m.mate);if(wrong)attempt(wrong);const answer=state().legal.find(m=>m.uci===state().answer);attempt(answer);if(!solved)$("hint").onclick();}$("listen").onclick();}$("previewVoice").onclick();})()',context);
+const missing=[...new Set(spoken.filter(t=>!manifest[t]))];assert.deepEqual(missing,[]);console.log(`All ${spoken.length} spoken events across 16 missions have Kokoro recordings.`);
