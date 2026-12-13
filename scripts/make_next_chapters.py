@@ -15,10 +15,10 @@ def add(title,chapter,placement,move,goal,prompt,hints,why):
  items.append(dict(id=22+len(items),title=title,chapter=chapter,states=[state],final=b.fen(),goal='practice',goalText=goal,prompt=prompt,hints=hints,why=why,wrong='That move is legal. '+goal,source='Original follow-on exercise for Arlan; position and all moves verified with python-chess.'))
 add('Notice the bishop check',5,'d1K g8k g4b f2N','f2g4','Capture the checking bishop!','Before making your own plan, check your king. The bishop on g4 attacks your king along a diagonal. Your knight can remove the danger.',['Trace the diagonal from g4 to d1.','The knight on f2 can capture g4.'],'You spotted check and captured the attacker. King safety comes before winning other pieces.')
 add('Notice the knight check',5,'g1K g8k e2n e1R','e1e2','Capture the checking knight!','A knight checks your king from e2. You cannot block a knight check. Look for a way to capture the knight.',['The knight on e2 attacks g1.','Your rook can go one square forward.'],'A knight jumps over pieces, so blocking does not help. Your rook captures the checking knight.')
-add('Close the open file',5,'e1K g8k e8r d3B','d3e2','Block the check with your bishop!','The rook attacks your king down the e-file. Put your bishop between the rook and your king.',['Look at the squares between e8 and e1.','Your bishop can reach e2.'],'You noticed the rook threat and blocked its line. A sliding piece cannot attack through another piece.')
+add('Close the open file',5,'e1K g8k e8r d3B','d3e2','Block the check with your bishop!','The rook attacks your king along the e-file. Put your bishop between the rook and your king.',['Look at the squares between e8 and e1.','Your bishop can reach e2.'],'You noticed the rook threat and blocked its line. A sliding piece cannot attack through another piece.')
 add('Stop the queen’s diagonal',5,'e1K g8k h4q g2P','g2g3','Block the check with your pawn!','The queen checks along h4, g3, f2, e1. Use your g-pawn to close that diagonal.',['Find an empty square on the checking diagonal.','Move the g2 pawn one step.'],'The pawn on g3 blocks the diagonal. Always trace an enemy queen’s lines before moving.')
 add('Rescue your rook',6,'g1K g8k a4R c6b e5N','e5c6','Capture the bishop with your knight!','The bishop on c6 attacks your rook on a4. You can save the rook by removing its attacker.',['Trace c6 to b5 to a4.','Your knight on e5 can jump to c6.'],'Saving a piece does not always mean moving it. Your knight removes the bishop that threatened your rook.')
-add('Rescue your queen',6,'g1K g8k d4Q d8r g5B','g5d8','Capture the rook with your bishop!','The rook on d8 attacks your queen down the d-file. Your bishop has a diagonal path to that rook.',['Follow the diagonal from g5.','The bishop can travel through f6 and e7 to d8.'],'Your bishop captures the attacker and your queen stays safe. Look at what all your pieces can do.')
+add('Rescue your queen',6,'g1K g8k d4Q d8r g5B','g5d8','Capture the rook with your bishop!','The rook on d8 attacks your queen along the d-file. Your bishop has a diagonal path to that rook.',['Follow the diagonal from g5.','The bishop can travel through f6 and e7 to d8.'],'Your bishop captures the attacker and your queen stays safe. Look at what all your pieces can do.')
 add('Rescue your knight',6,'g1K g8k d4N c5p b4B','b4c5','Capture the pawn with your bishop!','The black pawn on c5 attacks your knight on d4. Find the bishop capture that removes the threat.',['Black pawns capture diagonally toward rank 1.','The bishop on b4 can capture c5.'],'Small pawns can threaten valuable pieces. Your bishop removes the pawn before it can take your knight.')
 add('Rescue your bishop',6,'g1K h8k c4B e5n f4P','f4e5','Capture the knight with your pawn!','The knight on e5 attacks your bishop on c4. Your f-pawn can capture the attacker diagonally.',['White pawns capture toward rank 8.','The pawn on f4 can capture e5.'],'A pawn can protect a more valuable piece by capturing its attacker. Check pawn captures as well as piece moves.')
 add('A knight for a rook',7,'g1K g8k c3N d5r','c3d5','Capture the rook with your knight!','A knight is worth about 3 points and a rook about 5. Find the knight capture that wins the more valuable piece.',['The rook is on d5.','Jump from c3 to d5.'],'Your knight wins a rook. Piece values help you compare trades, but always check whether your king is safe.')
@@ -81,17 +81,13 @@ for part in range(4):
     san=board.san(lm);board.push(lm);legal.append(dict(uci=lm.uci(),san=san,fen=board.fen(),mate=board.is_checkmate(),check=board.is_check()));board.pop()
    san=board.san(move);state=dict(fen=board.fen(),legal=legal,answer=move.uci(),san=san);board.push(move)
    title=base['title']+' — '+variant_titles[variant]
-   prompt=transform(base['prompt'])
    # Notation examples must match the transformed move, including pawn-capture files.
    original_san=base['states'][0]['san']
-   for field in ('prompt','why','hints'):
-    pass
    def words(text):
     text=transform(text)
     # Replace original SAN references after square transformations.
     transformed_san=transform(original_san)
     text=text.replace(transformed_san,san)
-    if horizontal and old.promotion and 'pawn can capture' in text:pass
     return text
    hints=[words(h) for h in base['hints']]
    # Give a reliable final notation cue on every variation.
