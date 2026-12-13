@@ -12,6 +12,10 @@ await vm.runInContext('(async()=>{'+code+`
 assert.equal(data.length,105);assert.equal(new Set(data.map(p=>p.id)).size,105);assert.equal(chapters.length,25);
 for(let part=0;part<5;part++){const missions=data.filter(p=>Math.floor(p.chapter/5)===part);assert.equal(missions.length,21);assert.equal(new Set(missions.map(p=>p.chapter)).size,5);}
 progress.done=data.slice(0,21).map(p=>p.id);showMap();assert.equal($('menuMissions').children.length,5);assert.ok($('menuMissions').children[0].children[0].className.includes('completed'));for(let part=1;part<5;part++){const group=$('menuMissions').children[part].children[0];assert.ok(group.className.includes('unfinished'));assert.equal(group.children[1].children.length,5);}
+assert.equal(partLocked(1),false);assert.equal(partLocked(2),true);assert.equal(partLocked(4),true);
+const before=index;start(42);assert.equal(index,before);assert.equal(inMenu,true);
+for(let part=2;part<5;part++){const group=$('menuMissions').children[part].children[0];assert.ok(group.className.includes('locked'));for(const chapter of group.children[1].children)for(const row of chapter.children[0].children[1].children)assert.equal(row.children[0].disabled,true);}
+progress.done.push(data[41].id);assert.equal(partLocked(2),false);assert.equal(partLocked(4),false);showMap();assert.ok(!$('menuMissions').children[2].children[0].className.includes('locked'));progress.done.pop();
 setVoice(true,false);
 for(let i=21;i<data.length;i++){start(i);assert.ok($('goal').textContent);assert.equal($('prompt').textContent,current().prompt);$('hint').onclick();$('hint').onclick();$('hint').onclick();const wrong=state().legal.find(m=>m.uci!==state().answer&&!m.mate);if(wrong)attempt(wrong);$('moveInput').value=state().san;$('moveForm').onsubmit({preventDefault(){}});assert.equal(solved,true,current().title);}
 assert.equal(progress.done.length,105);showMap();assert.ok($('menuMissions').children.every(row=>row.children[0].className.includes('completed')));
