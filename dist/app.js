@@ -23,7 +23,8 @@ function board(){const pos=pieces(fen),turn=fen.split(' ')[1];$('board').replace
  $('step').textContent=current().states.length>1?`Your move ${Math.min(Math.floor(ply/2)+1,2)} of 2`:'One move to find';
 }
 function refreshNav(){let total=progress.done.filter(id=>data.some(p=>p.id===id)).length;$('stars').textContent=`★ ${total} / ${data.length}`;$('chapters').replaceChildren();chapters.forEach(([icon,name,sub],c)=>{if(Math.floor(c/5)!==Math.floor(current().chapter/5))return;let b=document.createElement('button');b.className='chapter'+(current().chapter===c?' active':'');b.setAttribute('aria-current',current().chapter===c?'step':'false');const all=data.filter(p=>p.chapter===c);b.innerHTML=`<span class="icon">${icon}</span><span><b>${name}</b><small>${all.filter(p=>progress.done.includes(p.id)).length} / ${all.length} stars</small></span>`;b.onclick=()=>{let next=data.findIndex(p=>p.chapter===c&&!progress.done.includes(p.id));start(next<0?data.findIndex(p=>p.chapter===c):next);};$('chapters').append(b);});}
-function start(i){inMenu=false;$('mainMenu').hidden=true;$('gameMain').hidden=false;mouseAllowed=false;$('moveInput').value='';$('moveStatus').textContent='';$('completionNav').hidden=true;speech.stop();generation++;notationStep=0;notationAnswered=false;index=Math.max(0,Math.min(i,data.length-1));ply=0;hint=0;selected=null;solved=false;busy=false;last=[];fen=current().states[0].fen;progress.current=index;save();$('feedback').textContent='';$('feedback').className='';$('promotion').hidden=true;$('next').hidden=true;$('hint').hidden=false;$('hint').textContent='☀ Give me a hint';$('title').textContent=current().title;$('chapterLabel').textContent=chapters[current().chapter][1];$('counter').textContent=`Mission ${index+1} of ${data.length}`;$('source').textContent=current().source;
+function partLocked(part){const last=data.filter(p=>Math.floor(p.chapter/5)===1).at(-1);return part>=2&&(!last||!progress.done.includes(last.id));}
+function start(i){i=Math.max(0,Math.min(i,data.length-1));if(partLocked(Math.floor(data[i].chapter/5))){showMap();return;}inMenu=false;$('mainMenu').hidden=true;$('gameMain').hidden=false;mouseAllowed=false;$('moveInput').value='';$('moveStatus').textContent='';$('completionNav').hidden=true;speech.stop();generation++;notationStep=0;notationAnswered=false;index=Math.max(0,Math.min(i,data.length-1));ply=0;hint=0;selected=null;solved=false;busy=false;last=[];fen=current().states[0].fen;progress.current=index;save();$('feedback').textContent='';$('feedback').className='';$('promotion').hidden=true;$('next').hidden=true;$('hint').hidden=false;$('hint').textContent='☀ Give me a hint';$('title').textContent=current().title;$('chapterLabel').textContent=chapters[current().chapter][1];$('counter').textContent=`Mission ${index+1} of ${data.length}`;$('source').textContent=current().source;
  $('moveForm').hidden=current().goal==='notation';updateMoveEntry();$('notationPanel').hidden=current().goal!=='notation';document.querySelector('.thinking').hidden=current().goal==='notation';$('boardHelp').textContent=current().goal==='notation'?'Watch the move, then choose its name.':'Write your move first, or use mouse help.';if(current().goal==='notation'){refreshNav();renderNotation();return;}
  const goals={mate:current().states.length>1?'Plan a checkmate in 2!':'Find checkmate in 1!',win:'Win the loose queen!',block:'Block the check!',fork:'Check, then win the queen!'};$('goal').textContent=current().goalText||goals[current().goal];$('prompt').textContent=current().prompt||(current().goal==='mate'?'Checkmate means the king is in check and has no safe escape.':current().goal==='block'?'Your king is under attack. Use your rook to get in the way.':current().goal==='fork'?'A fork attacks two pieces at the same time. Look for a knight check.':'Look for a valuable piece you can capture safely.');refreshNav();board();if(voice)say(question());}
 function click(sq){if(!mouseAllowed){$('moveInput').focus?.();return;}if(current().goal==='notation'||solved||busy)return;const pos=pieces(fen),p=pos[sq],turn=fen.split(' ')[1];$('promotion').hidden=true;if(p?.color===turn){selected=selected===sq?null:sq;board();return;}if(!selected){message('First tap one of your pieces. Then tap where you want it to go.');return;}let options=state().legal.filter(m=>m.uci.startsWith(selected+sq));if(!options.length){message('That move is not legal. Try a highlighted square. Your king must stay safe.');return;}if(options.length>1){if(voice)say('Choose your new piece: queen, rook, bishop, or knight.');$('promotion').hidden=false;$('promotionButtons').replaceChildren();for(const m of options){let b=document.createElement('button');b.setAttribute('aria-label','Promote to '+names[m.uci[4]]);b.innerHTML=`<img alt="${names[m.uci[4]]}" src="pieces/${turn}${m.uci[4]}.png">`;b.onclick=()=>{$('promotion').hidden=true;attempt(m);};$('promotionButtons').append(b);}return;}attempt(options[0]);}
@@ -84,22 +85,24 @@ function showMap(){
  const partNames=['Chess foundations','Spot the threat','Save your pieces','Smart trades','Pawn endings'];
  for(let part=0;part<5;part++){
  const partMissions=data.filter(p=>Math.floor(p.chapter/5)===part);
+ const locked=partLocked(part);
  const partDone=partMissions.filter(p=>progress.done.includes(p.id)).length;
  const partRow=document.createElement('li'),partGroup=document.createElement('details'),partSummary=document.createElement('summary'),chapterList=document.createElement('ul');
- partGroup.className='menu-part'+(partDone===partMissions.length?' completed':' unfinished');
+ partGroup.className='menu-part'+(locked?' locked unfinished':partDone===partMissions.length?' completed':' unfinished');
  partSummary.textContent=`Part ${part+1} · ${partNames[part]} — ${partDone} / ${partMissions.length} completed${partDone===partMissions.length?' ★':''}`;
+ if(locked){partSummary.textContent=`Part ${part+1} · ${partNames[part]} — Locked: finish the last mission of Part 2`;partSummary.setAttribute('aria-disabled','true');partSummary.onclick=e=>e.preventDefault();}
  chapterList.className='part-chapters';
  chapters.forEach(([icon,name],chapter)=>{
  if(Math.floor(chapter/5)!==part)return;
  const missions=data.map((p,i)=>({p,i})).filter(({p})=>p.chapter===chapter);
  const count=missions.filter(({p})=>progress.done.includes(p.id)).length;
  const li=document.createElement('li'),group=document.createElement('details'),summary=document.createElement('summary'),items=document.createElement('ul');
- group.className='menu-chapter'+(count===missions.length?' completed':' unfinished');
+ group.className='menu-chapter'+(locked?' unfinished':count===missions.length?' completed':' unfinished');
  summary.textContent=`${icon} ${name} — ${count} / ${missions.length} completed${count===missions.length?' ★':''}`;
  items.className='chapter-missions';
- missions.forEach(({p,i})=>{const row=document.createElement('li'),button=document.createElement('button'),done=progress.done.includes(p.id);
+ missions.forEach(({p,i})=>{const row=document.createElement('li'),button=document.createElement('button'),done=!locked&&progress.done.includes(p.id);
  button.className='menu-mission'+(done?' completed':' unfinished');button.textContent=`${done?'★ ':''}${i+1}. ${p.title}${done?' — Complete':''}`;
- button.onclick=()=>start(i);row.append(button);items.append(row);});
+ button.disabled=locked;button.onclick=()=>start(i);row.append(button);items.append(row);});
  group.append(summary);group.append(items);li.append(group);chapterList.append(li);
  });
  partGroup.append(partSummary);partGroup.append(chapterList);partRow.append(partGroup);list.append(partRow);
