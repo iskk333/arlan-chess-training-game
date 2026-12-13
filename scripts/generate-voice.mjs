@@ -25,6 +25,8 @@ for(const p of puzzles){
 const lessons=JSON.parse(await fs.readFile(new URL('notation.json',root)));
 for(const p of lessons){texts.add(p.rule);texts.add('You found it, Arlan! '+p.why);for(const step of p.steps)texts.add(step.text);}
 for(const text of ['That’s right! Now try a new example on your own.','Not quite. Read the rule again, then try another answer.','Now choose the move name. The rule above can help you.'])texts.add(text);
+const nextChapters=JSON.parse(await fs.readFile(new URL('next-chapters.json',root)));
+for(const p of nextChapters){texts.add(p.title+'. '+(p.states[0].fen.split(' ')[1]==='w'?'White':'Black')+' to move. '+p.goalText+' '+p.prompt);texts.add('You found it, Arlan! '+p.why);texts.add(p.wrong);for(const h of p.hints)texts.add(h);const a=p.states[0].answer;texts.add(`Try ${piece(p.states[0].fen,a.slice(0,2))} from ${a.slice(0,2)} to ${a.slice(2,4)}${a.length===5?', and promote to '+names[a[4]]:''}.`);}
 await fs.mkdir(new URL('audio/',root),{recursive:true});
 console.log(`Preparing ${texts.size} Kokoro recordings`);
 const tts=await KokoroTTS.from_pretrained('onnx-community/Kokoro-82M-v1.0-ONNX',{dtype:'q8',device:'cpu'});
