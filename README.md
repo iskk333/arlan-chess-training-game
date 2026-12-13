@@ -16,7 +16,7 @@ On Windows, use `py` in place of `python3` if needed. Open http://localhost:4173
 
 ## Learning path
 
-21 missions across five sections:
+Part 1 has 21 missions across five chapters; Parts 2–5 add 84 missions across twenty more chapters:
 
 - Chess detective: four introductory tasks about safe moves, loose pieces, and threats.
 - Checkmate magic: six finishing patterns and a promotion exercise.
@@ -74,6 +74,15 @@ The optional audio-generation dependency tree currently has npm audit advisories
 
 ## Mission menu and written moves
 
-The opening menu lists all 21 missions as bullets. Completed missions are highlighted; unfinished missions are grey but selectable. Completion offers Previous, Next, and Main menu (unavailable boundary directions are disabled).
+The opening menu lists five expandable parts. Each contains five expandable chapters and 21 missions, for 105 missions in total. Completed parts, chapters and missions are highlighted; unfinished entries are grey but selectable. Completion offers Previous, Next, and Main menu (unavailable boundary directions are disabled).
 
 Chess moves are entered using exact English algebraic notation (for example `Nxd5`, including check or mate suffixes when needed). The “don't know how to write” button enables mouse input for one move, with three uses per tab session, preserved through refresh using sessionStorage. A remaining-use message appears for three seconds. The introductory notation lessons retain their explain / guided / independent learning sequence.
+
+## Parts 2–5
+
+- Part 2: Spot the threat — diagonal, knight, file, queen and pawn checks.
+- Part 3: Save your pieces — rescue rooks, queens, knights and bishops, then practise safe retreats.
+- Part 4: Smart trades — compare pawn, minor-piece, rook and queen values.
+- Part 5: Pawn endings — passed pawns, capture-promotions, active kings, promotion races and knight underpromotions.
+
+Each new part has five chapters with 4, 4, 4, 4 and 5 missions. These are original teaching variations, including reflected boards and opposite-colour positions, clearly labelled in their source notes; they are not additional transcriptions from the books. Run `python scripts/make_next_chapters.py` with python-chess installed to regenerate and validate them. Existing mission IDs 1–21 are preserved, so saved Part 1 completion remains intact.
