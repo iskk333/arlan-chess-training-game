@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node --test tests/speech.test.mjs && node tests/voice-coverage.mjs && node tests/notation.test.mjs",
+    "test": "node --test tests/speech.test.mjs && node tests/voice-coverage.mjs && node tests/notation.test.mjs && node tests/menu-moves.test.mjs",
     "generate:voice": "node scripts/generate-voice.mjs"
   },
   "devDependencies": {

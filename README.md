@@ -71,3 +71,9 @@ The generator uses Kokoro-82M from Hugging Face, downloads its model on the deve
 There are no secrets or original PDF scans in this repository. The optional `.openai` configuration belongs to a separate hosted deployment and is not needed for local play.
 
 The optional audio-generation dependency tree currently has npm audit advisories in transitive image/archive packages. It is development-only and is not loaded by the static game. Review and update those dependencies before using the generator with untrusted assets. Playing the game and running the tests do not require npm dependencies.
+
+## Mission menu and written moves
+
+The opening menu lists all 21 missions as bullets. Completed missions are highlighted; unfinished missions are grey but selectable. Completion offers Previous, Next, and Main menu (unavailable boundary directions are disabled).
+
+Chess moves are entered using exact English algebraic notation (for example `Nxd5`, including check or mate suffixes when needed). The “don't know how to write” button enables mouse input for one move, with three uses per tab session, preserved through refresh using sessionStorage. A remaining-use message appears for three seconds. The introductory notation lessons retain their explain / guided / independent learning sequence.
