@@ -7,7 +7,7 @@ export class SpeechCoach {
   async load(){
     const C=window.AudioContext||window.webkitAudioContext;
     if(!C)throw Error('Audio unavailable');this.context=new C();
-    const r=await fetch('audio/manifest.json');if(!r.ok)throw Error('Audio manifest unavailable');
+    const r=await fetch('audio/manifest.json',{cache:'no-cache'});if(!r.ok)throw Error('Audio manifest unavailable');
     const entries=Object.entries(await r.json());let next=0;
     // Bound downloads and decoding, while preparing every possible question and reply.
     await Promise.all(Array.from({length:4},async()=>{while(next<entries.length){const [text,url]=entries[next++];const response=await fetch(url);if(!response.ok)throw Error('Missing recording');this.buffers.set(text,await this.context.decodeAudioData(await response.arrayBuffer()));}}));
