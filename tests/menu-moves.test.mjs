@@ -9,7 +9,7 @@ vm.createContext(context);
 const code=(await fs.readFile(new URL('app.js',root),'utf8')).replace(/^import .*\n/,'');
 await vm.runInContext('(async()=>{'+code+`
 assert.equal(inMenu,true);assert.equal($('gameMain').hidden,true);assert.equal($('menuMissions').children.length,5);
-assert.ok($('menuMissions').children[0].children[0].className.includes('unfinished'));
+assert.ok($('menuMissions').children[0].children[0].className.includes('completed'));progress.done=[];showMap();
 $('menuMissions').children[0].children[0].children[1].children[0].children[0].children[1].children[0].children[0].onclick();assert.equal(inMenu,false);
 click('c3');click('d5');assert.equal(solved,false);assert.equal(selected,null);
 $('moveInput').value='nxd5';$('moveForm').onsubmit({preventDefault(){}});assert.equal(solved,false);
